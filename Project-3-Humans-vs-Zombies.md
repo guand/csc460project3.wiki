@@ -187,3 +187,22 @@ _Figure 10: LED Layout of the Roomba Controller_
 | Digital 34    | Yellow LED    | 2.2 KΩ ± 5% | Effect Pin      |
 
 _Table 1: LED Pin Layout_
+
+### 4.1.1 Resistors
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image30.jpg" height="110px" />
+_2.2 KΩ ± 5% tolerance_
+<img src="https://github.com/guand/csc460project3/blob/master/images/image29.png" height="110px" />
+_2.1 KΩ ± 1% tolerance_
+<img src="https://github.com/guand/csc460project3/blob/master/images/image25.png" height="110px" />
+_1.0 KΩ ± 5% tolerance_
+
+These resistors are used for reducing the currents that flow through it. The 2.2 and 2.1 KΩ resistors are used for the LEDs so there is not too much current going to them. As well as using 2.2KΩ in conjunction with 1.0 KΩ for the Bluetooth radio to reduce the amount of current going through it.
+
+## 4.2 nRF24L01 Radio
+
+Our current setup for the Radio communication foundation come from files prepared by Neil and Daniel. The files for the radio communication come from `radio.cpp`, `radio.h`, `packet.h`, `spi.cpp`, `spi.h` files. The radio is connected to the ATMega2560 in the same way as in project 1 phase 2, and it sends a modified packet structure we call the game packet. 
+
+When the ATMega2560 first turns on, our `r_main` task sets up the radio. To begin we power cycle the radio before calling `Radio_Init()`. We configure the radio with our own address, and we set the speed to 1 MBPS.
+
+All four roomba’s have a unique ID between 0 and 3. Using the IDs the base station remembers the radio address of each roomba with the corresponding ID. The base station polls each individual player’s joysticks and button every 15 ticks, and sends a packet to their roomba.			
