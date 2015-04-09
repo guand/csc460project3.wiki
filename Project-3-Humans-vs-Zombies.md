@@ -109,3 +109,33 @@ The system consists of five ATMega2560 boards: four roombas and one base station
 <img src="https://github.com/guand/csc460project3/blob/master/images/image03.png" height="320px" />
 
 _Figure 1: Block Diagram of the Overall System_
+
+# 3.0 Base Station
+
+The base station interfaces with four custom built controllers each consisting of two joysticks and a push button. Each time can determine how to use the various inputs in their roomba, as the base station merely reads the value of each input and includes it in the game packet. A picture of one of the controllers is shown below.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image28.png" height="320px" />
+
+_Figure 2: Custom Joystick Controller_
+
+## 3.1 Base Station Components
+
+A total of 8 joysticks and 4 push buttons were connected to the ATMega2560 base station. Furthermore, a nRF24L01 radio was needed to communicate with the roombas, and several LEDs were included for debugging and game state indication. 
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image19.png" height="320px" />
+
+_Figure 3: Block Diagram for Base Station_
+
+## 3.2 Joystick Controllers
+
+Each controller consists of two joysticks, a push button, and an LED indicator as well. The wiring diagram is shown below in figure 4; note that the pull-up resistor is missing for the push button.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image33.png" height="320px" />
+
+_Figure 4: Controller Wiring Diagram_
+
+Since there were so many wires to the base station, a base station hub was used to standardize the connections of the controllers. An 8 pin connector was used where seven of the pins carried power to the controller. Pins 0 and 1 were GND and VCC, and pins 3 through 7 carried signals back to the base station. Note that pin 2 was not used, and that figure 5 also contains the pull-up resistors.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image36.png" height="320px" />
+
+_Figure 5: Controller Hub Schematic_
