@@ -371,3 +371,17 @@ _Figure 15: Radio Task State Machine_
 
 A bluetooth radio was added to our roomba controller so that it could receive inputs not from the base station. Ultimately an Android application was written to control the roomba with the player’s finger. The bluetooth radio was wired using two resistors to divide the voltage so that it could operate at 3.3V instead of 5V. We used the Serial2 (RX2/TX2) hardware UART port to send and receive data from the bluetooth radio. 
 
+<img src="https://github.com/guand/csc460project3/blob/master/images/image24.png" height="320px" />
+
+_Figure 16: Bluetooth Radio layout of the Roomba Controller_
+
+| Pin Label     | Pin Connected | Pin Type    |
+| ------------- |---------------| ------------|
+| RXD            | Digital Pin 17 (RX2)     | Input      |
+| TXD           | Between the resistors     | Output      | 
+| 2.2 KΩ ± 5% Resistor           | GND    | Resistor      | 
+| 1.0 KΩ ± 5% Resistor | Digital Pin 16 (TX2)    | Resistor      | 
+| GND            | GND    | Ground       | 
+| VCC           | 5V     | Power      | 
+
+_Table 4: Bluetooth Pin Layout_
