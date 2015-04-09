@@ -326,3 +326,31 @@ void load_death_music() {
 ```
 
 _Figure 13: Playing Music on the Roomba_
+
+## 4.6 Roomba Autonomous Features
+
+In our roomba we added some basic autonomous features that involve using collision detection of the bumpers. Using `roomba.cpp` and `roomba.h` which Neil provided us, we checked the external sensor data of the roomba to determine if the roomba’s bumpers have contacted anything. Using the Open Interface Serial Protocol, we receive back from the rooba ten bytes of sensor data. Looking through the first byte of data we see that the first three bits contain no data while the last five contain the data for Wheeldrop Castor, Wheeldrop Left, Wheeldrop Right, Bump Left, and Bump Right. When any of these sensor get activated the bit corresponding to the sensor is flipped to a 1, the below diagram shows the sensor byte.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image05.png" height="320px" />
+
+_Figure 14: Roomba Bumper Sensor Byte_
+
+We set a periodic task in our code to check the sensor data every 80 ticks with a worst case execution time of 60 ticks. Our task simply checks the sensor data to see if whether the right or left bumper bit is flipped or not and if it is the user will lose control of the roomba and the roomba will perform its autonomous task. During its autonomous task it will rotate in place for about three radio packets, this way if it collides with anything will turn until it is no longer facing the object. For the roomba to perform its autonomous task we added different modes in the roomba logic, USER mode which allows the users of the roomba to control it and when not in this mode the roomba will act on its own based on its program logic. The video below shows the roomba performing its autonomy.
+
+[![Roomba autonomy](http://img.youtube.com/vi/p1DSJ8STgmE/0.jpg)](http://www.youtube.com/watch?v=p1DSJ8STgmE)
+
+Special thanks to [Mark Roller](https://github.com/MarkRoller) and [Curtis St. Pierre](https://github.com/curtisstpierre/)’ team for helping us as the code initially not return sensor data through UART library, their repo is located [here](https://github.com/curtisstpierre/csc460). Thanks to their discovery that the function `Roomba_UART_Init()` in `uart.cpp` allowed us to only send and not receive through the serial port. To remedy this issue we added the following register flags: `UCSR1B = (1<<RXEN1)|(1<<TXEN1)|(1<<RXCIE1);` in `uar_t.cpp`.
+
+### 4.6.1 Autonomous Testing
+
+Manual tests were performed with the roomba by allowing it to hit object and seeing if it would perform the action and disable the input. A logic analyzer was used to see if the periodic task were running properly at the scheduled intervals.
+
+Trace tests were created to mock the bumper sensor byte and see if the roomba responded correctly. A correct response was shown by logging the drive inputs the roomba used for subsequent drive commands. In all cases the correct answer is to stop forward movement and rotate in place away from the obstacle.
+
+## 4.7 RTOS Task Scheduling
+
+When the ATMega2560 is first powered on we go through the process of initializing all of the components. First the bluetooth radio is initialized by setting up the PIN and giving it a name. Next we initialize the radio by power cycling it and setting the radio’s address. Finally we initialize the roomba with `Roomba_Init()` and we turn on the LEDs. All of these operations occur in the first system task r_main().
+
+Next we create three services: `radio_receive_service`, `bluetooth_receive_service`, and `ir_receive_service`. These services encapsulate the process of retrieving packet data from the rest of the system, thus modularizing it. Tasks only need subscribe to these services to be awoken when new data is ready to be processed.
+
+Finally we create three round robin tasks to enable radio, bluetooth, and IR functionality. When a radio packet has arrived it is awoken by the publishing service. The radio immediately begins updating the game state, and if bluetooth is not currently connected, uses the joystick data as input. Like the radio task, the bluetooth task handles bluetooth data using the bluetooth_service. This is done by moving the received velocity and rotation values into global variables which are used as input the next time a roomba drive command is issued. Lastly the IR task is used to determine if we hit another roomba, and whether to fire the gun or not. The `IR_receive_service` awakens the `IR_task` when new IR data is available, and if the value is non-zero we know it is the ID of the enemy roomba which we hit with our gun.
