@@ -38,11 +38,20 @@
 * [4.10 Completed Roomba](#Completed)
 
 ##### [5.0 Android App](#Android)
+* [5.1 Tracking the User’s Finger](#Tracking)
+* [5.2 Mapping the Finger to Roomba Commands](#Mapping)
+* [5.3 Using Bluetooth](#Using)
+* [5.4 Android Bluetooth Driver](#Driver)
 
+#### [6.0 Conclusion](#Conclusion)
 
+#### [7.0 Connect to Roomba with Bluetooth over the Internet](#Internet)
+* [7.1 Server to Bluetooth Communication](#Server)
+* [7.2 Implementation of the Server](#Implementation)
+* [7.3 Server Commands](#ServerCommands)
+* [7.4 Server Testing](#ServerTesting)
 
-
-
+#### [8.0 Appendix]
 
 <a name="Introduction"/>
 # 1.0 Introduction
@@ -509,7 +518,7 @@ _Figure 19: The Completed Android Application’s User Interface_
 The following video demonstrates the Android app controlling the roomba over bluetooth!
 
 [![Bluetooth Controlling Roomba Video](http://img.youtube.com/vi/0LbMU15FPRY/0.jpg)](http://www.youtube.com/watch?v=0LbMU15FPRY)
-
+<a name="Tracking">
 ## 5.1 Tracking the User’s Finger
 
 The main activity in the application implements the View.onTouchListener interface and the corresponding `onTouch(View v, MotionEvent event)` function. The MotionEvent object provides information about what type of event has occurred: 
@@ -519,7 +528,7 @@ The main activity in the application implements the View.onTouchListener interfa
 * `ACTION_UP`
 
 On `ACTION_DOWN` and `ACTION_MOVE` the app begins tracking the finger and sending roomba commands over bluetooth. The finger’s location is mapped to a velocity and rotation such that near the edge is maximum speed/rotation and near the middle means no speed/rotation. A generous space of 50 by 50 pixels at the center is used for stop commands as the finger location is not 100% accurate. Later when the user lifts their finger on `ACTION_UP` the app also sends roomba stop commands with zero velocity and rotation.
-
+<a name="Mapping">
 ## 5.2 Mapping the Finger to Roomba Commands
 
 The pixel differences are translated to a value between [65, 85] or the characters [‘A’, ‘U’] in ascii for both roomba velocity and roomba rotation. Since the roomba’s bluetooth driver can only read data in 1 byte [0, 256] at a time, it was decided that only ascii characters less than 8 bits should be sent. However, many of the ascii characters are not visible (newlines, bell sound, NUL, etc) so in the interest of ease of debugging and logging, only visible characters were chosen to be sent. In order to map the received byte into the range [-10, 10], 75 was subtracted from the received byte.
@@ -531,7 +540,7 @@ Roomba velocity is between [-500, 500]:
 Roomba rotation is between [-2000, 2000]:
 
 `rotation = (received_byte - 75) * 200;`
-
+<a name="Using">
 ## 5.3 Using Bluetooth
 
 The app also handles requesting the user to turn on bluetooth if it is not turned on, searching for the roomba’s bluetooth radio, and prompting the user to pair with the radio using the correct pin. If the user follows all of the instructions, the app will automatically connect to the bluetooth radio and begin transmitting roomba commands once the user starts moving their finger. All instructions were created by using Android intents in the main activity.
@@ -547,28 +556,28 @@ _Figure 20: Turning on Bluetooth and Prompting the User to Pair with RoombaBluet
 |<img src="https://github.com/guand/csc460project3/blob/master/images/image20.png" height="460px" />|<img src="https://github.com/guand/csc460project3/blob/master/images/image07.png" height="460px" />|
 
 _Figure 21: Pairing and Connecting to RoombaBluetooth_
-
+<a name="Driver">
 ## 5.4 Android Bluetooth Driver
 
 `BluetoothChatService.java` was used to handle bluetooth communication once the application was connected. It is an open source library under the Apache license provided by developer.android.com for anyone’s use. 
 
 Located [here](https://developer.android.com/samples/BluetoothChat/src/com.example.android.bluetoothchat/BluetoothChatService.html).
-
+<a name="Conclusion">
 # 6.0 Conclusion
 
 Project 3 was a very difficult, but fun experience. In the end we managed to build a roomba which played a game of HvZ with three other players. Using an RTOS created in project 2 we built a base station to manage a game of HvZ over a radio, and to control a roomba over the serial port interface. However, from our experience we found several bugs with the RTOS we used and had to make design decisions to avoid periodic tasks which triggered the bugs. For this reason we tried to only use system and round robin tasks. Many times it was difficult to debug whether the base station or roomba was having issues. After we added the three LEDs that showed the current roomba state (receiving a packet, transmitting, or firing IR) it become significantly easier to determine what the issue was when the eventually cropped up. Despite these setbacks we enjoyed the project so much that we even added bluetooth support and created an Android application to control our roomba with our phones. Next we added music that played on initialization depending on the team the roomba player was on, as well as when a human player switched into a zombie. Finally, we added autonomous support so that when the roomba bumped into something it would automatically turn itself around approximately 180 degrees before continuing to play the game.
-
+<a name="Internet">
 # 7.0 Connect to Roomba with Bluetooth over the Internet
 
 The Repository with our server code is located [here](https://github.com/guand/Rest-server-roomba-bluetooth).
-
+<a name="Server">
 ## 7.1 Server to Bluetooth Communication
 <img src="https://github.com/guand/csc460project3/blob/master/images/image38.png" height="460px" />
 
 _Figure 22: Communication to the Bluetooth through a Server_
 
 The diagram represents the communication method that the server used to talk to the bluetooth radio attached to the roomba. The server uses a http protocol with a REST layer on top of it. REST which stands for Representational State Transfer was used because of the simplicity of POST and GET type requests.
-
+<a name="Implementation">
 ## 7.2 Implementation of the Server
 
 <img src="https://github.com/guand/csc460project3/blob/master/images/image39.jpg" height="320px" />
@@ -580,8 +589,8 @@ Basic installation and implementation process of the server is as follows:
 2. Make sure [NodeJS](https://nodejs.org/) is installed.
 3. Once the repo is cloned and NodeJS is installed go into the folder and perform `npm install` command.
 4. `bluetooth-serial-port` one of the npm packages has prerequisite requirements stated on their [repository](https://github.com/eelcocramer/node-bluetooth-serial-port).
-
-## 7.3 Server Usage
+<a name="ServerCommands">
+## 7.3 Server Commands
 
 The implementation of the server is very basic and only has two commands.
 
@@ -602,7 +611,7 @@ A example of the JSON object that the POST takes in:
 ```
 
 As you can see POST takes in characters, the reasoning for this is explained in Section 5.2.
-
+<a name="ServerTesting">
 ## 7.4 Server Testing
 
 We used the Chrome App [Advanced REST client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo) to test if the server was receiving our responses or not.
@@ -615,7 +624,7 @@ _Figure 23: Using Advanced REST Client to test server_
 The following video shows connecting to the bluetooth and controlling the roomba through a server.
 
 [![Connect to Bluetooth Controller through a Server](http://img.youtube.com/vi/RueqotAlrpQ/0.jpg)](http://www.youtube.com/watch?v=RueqotAlrpQ)
-
+<a name="Appendix">
 # 8.0 Appendix
 
 In order to use Arduino in Atmel Studio there are several steps that need to be taken. This is necessary because we use the HardwareSerial library in Arduino to communicate over UART with the bluetooth radio. Unfortunately the `uart.cpp` file provided for communication with the roomba is hard-coded to only use `Serial1 (RX1/TX1)`. Arduino allows us to use any of the 4 UARTs on the ATMega2560 and we are using `Serial2` with the bluetooth radio.
