@@ -510,6 +510,10 @@ Project 3 was a very difficult, but fun experience. In the end we managed to bui
 
 The Repository with our server code is located [here](https://github.com/guand/Rest-server-roomba-bluetooth).
 
+<img src="https://github.com/guand/csc460project3/blob/master/images/image38.png" height="460px" />
+
+_Figure 22: Communication to the Bluetooth through a Server_
+
 The following video shows connecting to the bluetooth and controlling the roomba through a server.
 
 [![Connect to Bluetooth Controller through a Server](http://img.youtube.com/vi/RueqotAlrpQ/0.jpg)](http://www.youtube.com/watch?v=RueqotAlrpQ)
