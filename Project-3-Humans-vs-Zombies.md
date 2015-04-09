@@ -176,3 +176,14 @@ Figure 10 shows the pin mapping layout with the ATMega2560, and table 1 summariz
 <img src="https://github.com/guand/csc460project3/blob/master/images/image18.png" height="320px" />
 
 _Figure 10: LED Layout of the Roomba Controller_
+
+| Arduino Pin   | LED           | Resistor    | What it does    |
+| ------------- |---------------| ------------|-----------------|
+| Digital 10    | Red LED       | 2.1 KΩ ± 2% | Receives Packet |
+| Digital 11    | Red LED       | 2.1 KΩ ± 2% | Transmits Packet|
+| Digital 12    | Red LED       | 2.1 KΩ ± 2% | Hit by IR       |
+| Digital 32    | White LED     | 2.2 KΩ ± 5% | Human Pin       |
+| Digital 33    | Green LED     | 2.2 KΩ ± 5% | Zombie Pin      |
+| Digital 34    | Yellow LED    | 2.2 KΩ ± 5% | Effect Pin      |
+
+_Table 1: LED Pin Layout_
