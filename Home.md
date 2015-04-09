@@ -18,7 +18,27 @@
   * [4.2.1 Game Packet](#Packet)
 * [4.3 Roomba Interface](#Interface)
   * [4.3.1 Roomba Commands](#Commands)
-  * 
+  * [4.3.2 Movement](#Movement)
+  * [4.3.3 Sensors](#Sensors)
+  * [4.3.4 Ignoring Roomba Failsafes](#Failsafes)
+* [4.4 IR Emitter and Receiver](#IR)
+  *[4.4.1 IR Emitter](#Emitter)
+  *[4.4.2 IR Receiver](#Receiver)
+* [4.5 Roomba Music](#Music)
+* [4.6 Roomba Autonomous Features](#Autonomous)
+  * [4.6.1 Autonomous Testing](#AutonomousTesting)
+* [4.7 RTOS Task Scheduling](#RTOS)
+  * [4.7.1 Radio Task Overview](#Radio)
+* [4.8 HC-06 Bluetooth Radio](#Bluetooth)
+  * [4.8.1 Configuring the Bluetooth Radio](#Configuration)
+  * [4.8.2 Communicating Over Bluetooth](#Communication)
+  * [4.8.3 Reading Velocity and Rotation](#Reading)
+  * [4.8.4 Testing the Bluetooth Received Values](#Testing)
+* [4.9 Base Station and Roomba Integration Testing](#Integration)
+* [4.10 Completed Roomba](#Completed)
+
+##### [5.0 Android App](#Android)
+
 
 
 
@@ -273,19 +293,19 @@ We interfaced with the roomba using the onboard serial port which is documented 
 ### 4.3.1 Roomba Commands
 
 Once communication has been initialized, commands can be sent to the roomba. The commands include movement, retrieving sensor data, and music. First an OPCODE byte is sent followed by any data necessary to perform the command. The OPCODE can be referenced from the Open Interface specification mentioned above.
-
+<a name="Movement">
 ### 4.3.2 Movement
 
 The drive command takes the drive OPCODE followed by 16 bits for the velocity and 16 bits for the rotation. The velocity is a value between [-500, 500] and the rotation is a value between [-2000, 2000]. 
-
+<a name="Sensors">
 ### 4.3.3 Sensors
 
 We query the sensors using the sensors OPCODE and a group number. The group represents a number of sensors together as it is not possible to ask for data from only a single sensor. The `roomba_sensor_data_t`  struct provided by the `Roomba_UpdateSensorPacket()` is used to get the sensor data.
-
+<a name="Failsafes">
 ### 4.3.4 Ignoring Roomba Failsafes
 
 The roomba automatically detects problems such as stairs or when it is lifted and stops operation. However, this is not desired when a human player is controlling the roomba so we have gotten around this by sending the SAFE command at the beginning of every other roomba command. This makes the roomba ignore the failsafes until it is re-enabled or it is triggered again.
-
+<a name="IR">
 ## 4.4 IR Emitter and Receiver
 
 The IR emitter and IR receiver are used to shoot our gun and be hit by enemy roombas. 
@@ -304,11 +324,15 @@ _Figure 12: IR Emitter and Receiver layout of the Roomba Controller_
 | 2.2 KΩ ± 5% Resistor | Digital Pin 44     | Resistor      |
 
 _Table 3: IR Emitter and Receiver Pin Layout_
-
+<a name="Emitter">
 ### 4.4.1 IR Emitter
 
-The IR receiver is to indicate to the players roomba that it has been hit by another roomba and it tells the roomba whether it should change its current state based on the other roomba it hit. It was added by our group members [Simon Diemert](https://github.com/sdiemert/CSC460Project3) and [Scott Low](https://github.com/scottlow) to read the IR value transmitted by IR emitter and determine if the appropriate roomba hit our roomba. When our roomba is hit an interrupt occurs and calls the function `ir_rxhandler()` located in our main.cpp. As they implemented this functionality more can be found on their report. 
+To tag the opponent we used the IR emitter to hit an opponent’s Roomba IR receiver. The libraries for the IR emitter is located in `ir.cpp` and `ir.h` that was provided to us by Daniel. The IR emitter uses the IR_transmit() function located in `ir.cpp`, and when called it will send a 8 bit integer over infrared to the IR receiver. This function is called after every 5 packets from the base station. The IR emitter is found in a Round Robin task for the `current_radio_state()` function
+<a name="Receiver">
+### 4.4.2 IR Receiver
 
+The IR receiver is to indicate to the players roomba that it has been hit by another roomba and it tells the roomba whether it should change its current state based on the other roomba it hit. It was added by our group members [Simon Diemert](https://github.com/sdiemert/CSC460Project3) and [Scott Low](https://github.com/scottlow) to read the IR value transmitted by IR emitter and determine if the appropriate roomba hit our roomba. When our roomba is hit an interrupt occurs and calls the function `ir_rxhandler()` located in our main.cpp. As they implemented this functionality more can be found on their report. 
+<a name="Music">
 ## 4.5 Roomba Music
 
 We added music to our roomba to play on initialization of the game as well as when the roomba restarts. The music it plays is depends on the team that the roomba is on. The music API is located in the files roomba_music.cpp and roomba_music.h and was provided by [Paul Moon](https://github.com/paulmoon/) and [Jordan Yu](https://github.com/Stymphalian)’s team from our group. More information on it can be found in their report located at [here](https://github.com/paulmoon/csc460). We load the music notes and play the song on the Roomba after it receives a packet from the base station. A flag is used to ensure it only does it once. On initialization a human roomba will play Zelda’s Lost Woods and a zombie roomba will play Mario’s Death Theme. When a human turns into a zombie it will also play Mario’s Death Theme. The figure below shows our block of code to determine what song to load and play.
@@ -354,7 +378,7 @@ void load_death_music() {
 ```
 
 _Figure 13: Playing Music on the Roomba_
-
+<a name="Autonomous">
 ## 4.6 Roomba Autonomous Features
 
 In our roomba we added some basic autonomous features that involve using collision detection of the bumpers. Using `roomba.cpp` and `roomba.h` which Neil provided us, we checked the external sensor data of the roomba to determine if the roomba’s bumpers have contacted anything. Using the Open Interface Serial Protocol, we receive back from the rooba ten bytes of sensor data. Looking through the first byte of data we see that the first three bits contain no data while the last five contain the data for Wheeldrop Castor, Wheeldrop Left, Wheeldrop Right, Bump Left, and Bump Right. When any of these sensor get activated the bit corresponding to the sensor is flipped to a 1, the below diagram shows the sensor byte.
@@ -368,13 +392,13 @@ We set a periodic task in our code to check the sensor data every 80 ticks with 
 [![Roomba autonomy](http://img.youtube.com/vi/p1DSJ8STgmE/0.jpg)](http://www.youtube.com/watch?v=p1DSJ8STgmE)
 
 Special thanks to [Mark Roller](https://github.com/MarkRoller) and [Curtis St. Pierre](https://github.com/curtisstpierre/)’ team for helping us as the code initially not return sensor data through UART library, their repo is located [here](https://github.com/curtisstpierre/csc460). Thanks to their discovery that the function `Roomba_UART_Init()` in `uart.cpp` allowed us to only send and not receive through the serial port. To remedy this issue we added the following register flags: `UCSR1B = (1<<RXEN1)|(1<<TXEN1)|(1<<RXCIE1);` in `uar_t.cpp`.
-
+<a name="AutonomousTesting">
 ### 4.6.1 Autonomous Testing
 
 Manual tests were performed with the roomba by allowing it to hit object and seeing if it would perform the action and disable the input. A logic analyzer was used to see if the periodic task were running properly at the scheduled intervals.
 
 Trace tests were created to mock the bumper sensor byte and see if the roomba responded correctly. A correct response was shown by logging the drive inputs the roomba used for subsequent drive commands. In all cases the correct answer is to stop forward movement and rotate in place away from the obstacle.
-
+<a name="RTOS">
 ## 4.7 RTOS Task Scheduling
 
 When the ATMega2560 is first powered on we go through the process of initializing all of the components. First the bluetooth radio is initialized by setting up the PIN and giving it a name. Next we initialize the radio by power cycling it and setting the radio’s address. Finally we initialize the roomba with `Roomba_Init()` and we turn on the LEDs. All of these operations occur in the first system task `r_main()`.
@@ -382,7 +406,7 @@ When the ATMega2560 is first powered on we go through the process of initializin
 Next we create three services: `radio_receive_service`, `bluetooth_receive_service`, and `ir_receive_service`. These services encapsulate the process of retrieving packet data from the rest of the system, thus modularizing it. Tasks only need subscribe to these services to be awoken when new data is ready to be processed.
 
 Finally we create three round robin tasks to enable radio, bluetooth, and IR functionality. When a radio packet has arrived it is awoken by the publishing service. The radio immediately begins updating the game state, and if bluetooth is not currently connected, uses the joystick data as input. Like the radio task, the bluetooth task handles bluetooth data using the bluetooth_service. This is done by moving the received velocity and rotation values into global variables which are used as input the next time a roomba drive command is issued. Lastly the IR task is used to determine if we hit another roomba, and whether to fire the gun or not. The `IR_receive_service` awakens the `IR_task` when new IR data is available, and if the value is non-zero we know it is the ID of the enemy roomba which we hit with our gun.
-
+<a name="Radio">
 ### 4.7.1 Radio Task Overview
 
 The following figure shows the states that the task goes through as it processes a packet. 
@@ -394,7 +418,7 @@ Finally if any IR fire data is present in the packet, the IR service will be pub
 <img src="https://github.com/guand/csc460project3/blob/master/images/image09.png" height="500px" />
 
 _Figure 15: Radio Task State Machine_
-
+<a name="Bluetooth">
 ## 4.8 HC-06 Bluetooth Radio
 
 A bluetooth radio was added to our roomba controller so that it could receive inputs not from the base station. Ultimately an Android application was written to control the roomba with the player’s finger. The bluetooth radio was wired using two resistors to divide the voltage so that it could operate at 3.3V instead of 5V. We used the Serial2 (RX2/TX2) hardware UART port to send and receive data from the bluetooth radio. 
@@ -413,7 +437,7 @@ _Figure 16: Bluetooth Radio layout of the Roomba Controller_
 | VCC           | 5V     | Power      | 
 
 _Table 4: Bluetooth Pin Layout_
-
+<a name="Configuration">
 ### 4.8.1 Configuring the Bluetooth Radio
 
 The HC-06 bluetooth radio accepts commands in the form of `AT+COMMAND`. For example, `AT+PIN8888` sets the PIN to 8888, and `AT+NAMERoombaBluetooth` sets the radio’s name to RoombaBluetooth when it is discovered by other devices. If the command is successful the radio returns the string OKsetcommand such as OKsetpin.
@@ -424,7 +448,7 @@ The three commands we send to initialize the bluetooth radio are:
 1. `AT+PIN1111` - sets the pin to 1111, returns OKsetPIN
 
 One annoying consequence of this format is that if the bluetooth radio is already connected to a device during the initialization process it will simply send the command as is to the other device instead of configuring itself. However, this can be easily solved by setting the power for the bluetooth radio to a pin other than VCC and power cycling the bluetooth radio when the ATMega2560 first turns on.
-
+<a name="Communication">
 ### 4.8.2 Communicating Over Bluetooth
 
 The following tutorial was used to begin our `bluetooth.cpp` and `bluetooth.h` files. It uses SoftwareSerial to communicate with the bluetooth radio on any port that can receive change interrupts. 
@@ -441,11 +465,11 @@ _Only the following can be used for RX:_
 However, we ended up switching to HardwareSerial (Serial2) on pins 16, and 17 because we were unable to compile and link the SoftwareSerial library alongside Arduino. Furthermore, the tutorial’s string handling was deprecated and produced several warning, so we changed the functions to use char* arrays instead. Please see the appendix for more information on how we added Arduino to our Atmel Studio project.
 
 Reading from the bluetooth radio occurs one byte at a time. In the bluetooth task we check if the bluetooth radio is available and read the latest data if it is. The radio can store up to 64 bytes, so it is important to read the data as soon as possible. Each pair of bytes the radio receives corresponds to the velocity and rotation component of the `Roomba_Drive()` command. No data is ever sent over the bluetooth radio because there is not currently any information that the roomba needs to send in our system, however, there is opportunity for future work here.
-
+<a name="Reading">
 ### 4.8.3 Reading Velocity and Rotation
 
 The velocity and rotation are both read in as byte values from the radio. The bluetooth task alternates between setting the corresponding global variables for velocity and rotation with the value read by the radio. This enforces a restriction of [0, 255] range for values sent to the radio. To map these values to their proper ranges (velocity: [-500, 500], rotation: [-2000, 2000]) the bluetooth task simply multiplies the recieved value by the correct multiplier. See section 5.2 for more information on what values the Android application sends and how the roomba maps them to the correct range.
-
+<a name="Testing">
 ### 4.8.4 Testing the Bluetooth Received Values
 
 Using an Android app called [BlueTerm](https://play.google.com/store/apps/details?id=es.pymasde.blueterm&hl=en) to send a receive bluetooth data, and an [Arduino application on our github](https://github.com/guand/csc460project3/tree/master/BluetoothTest/sketch_mar30a) created to test the bluetooth radio. BlueTerm allows the user to use the Android keyboard and send characters manually. We connected the phone to the roomba using the BlueTerm application and manually sent ascii characters to the roomba and logged the values received over the Serial interface to the Arduino log.
@@ -457,7 +481,7 @@ For example, when we send “abcd” in BlueTerm the following log was printed b
 _Figure 17: Bluetooth Testing Log_
 
 The same procedure was followed using the RTOS and with `trace.cpp`.
-
+<a name="Integration">
 ## 4.9 Base Station and Roomba Integration Testing
 
 We used the LEDs on both the base station and on the roomba to test whether packets were being sent correctly or not. Each time the base station sent a packet to an individual roomba it flashed an LED corresponding to roomba it communicated with. The LED only flashes when the packet is acknowledged.
@@ -465,7 +489,7 @@ We used the LEDs on both the base station and on the roomba to test whether pack
 Furthermore, the roomba has its own set of LEDs. Each time it receives a packet it flashes the packet received LED. Likewise each time it transmits a packet it flashes the LED when it is acknowledged by the base station. Finally the IR transmitter LED will blink when the player presses the push button on the controller. This means that the push button was successfully detected as pushed by the base station, the packet arrived at the roomba, and the roomba deciphered the packet correctly to determine that it should fire the IR transmitter. Some of the other LEDs represented whether the zombie or human, using those we could test to see if the base station was properly changing roomba’s from human to zombie when the appropriate action was performed.
 
 Using manual methods such as these allowed us to test the system integrated as a whole. It is not possible to write `trace()` tests with so many moving pieces, and separate systems.
-
+<a name="Completed">
 ## 4.10 Completed Roomba
 
 Figure X shows the completed roomba with both radios, the IR transmitter and receiver, and all of the LEDs.
@@ -473,7 +497,7 @@ Figure X shows the completed roomba with both radios, the IR transmitter and rec
 <img src="https://github.com/guand/csc460project3/blob/master/images/image12.png" height="460px" />
 
 _Figure 18: Roomba Setup with Flashing LEDs_
-
+<a name="Android">
 # 5.0 Android App
 
 An Android application was created to send velocity and rotation commands to the roomba. The user drags his/her finger across the screen and the application calculates how many pixels from the center the finger is to the edge of the app’s screen. Up/down maps to forwards/backwards and left/right maps to rotate left/rotate right. 
