@@ -385,3 +385,102 @@ _Figure 16: Bluetooth Radio layout of the Roomba Controller_
 | VCC           | 5V     | Power      | 
 
 _Table 4: Bluetooth Pin Layout_
+
+### 4.8.1 Configuring the Bluetooth Radio
+
+The HC-06 bluetooth radio accepts commands in the form of `AT+COMMAND`. For example, `AT+PIN8888` sets the PIN to 8888, and `AT+NAMERoombaBluetooth` sets the radio’s name to RoombaBluetooth when it is discovered by other devices. If the command is successful the radio returns the string OKsetcommand such as OKsetpin.
+
+The three commands we send to initialize the bluetooth radio are:
+1. `AT+BAUD4` - set the baud rate to 9600, returns OK9600
+1. `AT+NAMERoombaBluetooth` - sets the name, returns OKsetname
+1. `AT+PIN1111` - sets the pin to 1111, returns OKsetPIN
+
+One annoying consequence of this format is that if the bluetooth radio is already connected to a device during the initialization process it will simply send the command as is to the other device instead of configuring itself. However, this can be easily solved by setting the power for the bluetooth radio to a pin other than VCC and power cycling the bluetooth radio when the ATMega2560 first turns on.
+
+### 4.8.2 Communicating Over Bluetooth
+
+The following tutorial was used to begin our `bluetooth.cpp` and `bluetooth.h` files. It uses SoftwareSerial to communicate with the bluetooth radio on any port that can receive change interrupts. 
+
+Repository for Android with Arduino Bluetooth: [here](https://github.com/aron-bordin/Android-with-Arduino-Bluetooth )
+
+As per the documentation, not all pins can be used with SoftwareSerial:
+
+_Only the following can be used for RX:_ 
+`
+10, 11, 12, 13, 14, 15, 50, 51, 52, 53, A8 (62), A9 (63), A10 (64), A11 (65), A12 (66), A13 (67), A14 (68), A15 (69).
+`
+
+However, we ended up switching to HardwareSerial (Serial2) on pins 16, and 17 because we were unable to compile and link the SoftwareSerial library alongside Arduino. Furthermore, the tutorial’s string handling was deprecated and produced several warning, so we changed the functions to use char* arrays instead. Please see the appendix for more information on how we added Arduino to our Atmel Studio project.
+
+Reading from the bluetooth radio occurs one byte at a time. In the bluetooth task we check if the bluetooth radio is available and read the latest data if it is. The radio can store up to 64 bytes, so it is important to read the data as soon as possible. Each pair of bytes the radio receives corresponds to the velocity and rotation component of the `Roomba_Drive()` command. No data is ever sent over the bluetooth radio because there is not currently any information that the roomba needs to send in our system, however, there is opportunity for future work here.
+
+### 4.8.3 Reading Velocity and Rotation
+
+The velocity and rotation are both read in as byte values from the radio. The bluetooth task alternates between setting the corresponding global variables for velocity and rotation with the value read by the radio. This enforces a restriction of [0, 255] range for values sent to the radio. To map these values to their proper ranges (velocity: [-500, 500], rotation: [-2000, 2000]) the bluetooth task simply multiplies the recieved value by the correct multiplier. See section 5.2 for more information on what values the Android application sends and how the roomba maps them to the correct range.
+
+### 4.8.4 Testing the Bluetooth Received Values
+
+Using an Android app called [BlueTerm](https://play.google.com/store/apps/details?id=es.pymasde.blueterm&hl=en) to send a receive bluetooth data, and an [Arduino application on our github](https://github.com/guand/csc460project3/tree/master/BluetoothTest/sketch_mar30a) created to test the bluetooth radio. BlueTerm allows the user to use the Android keyboard and send characters manually. We connected the phone to the roomba using the BlueTerm application and manually sent ascii characters to the roomba and logged the values received over the Serial interface to the Arduino log.
+
+For example, when we send “abcd” in BlueTerm the following log was printed by the ATMega2560 in figure 17.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image37.png" height="320px" />
+
+_Figure 17: Bluetooth Testing Log_
+
+The same procedure was followed using the RTOS and with `trace.cpp`.
+
+## 4.9 Base Station and Roomba Integration Testing
+
+We used the LEDs on both the base station and on the roomba to test whether packets were being sent correctly or not. Each time the base station sent a packet to an individual roomba it flashed an LED corresponding to roomba it communicated with. The LED only flashes when the packet is acknowledged.
+
+Furthermore, the roomba has its own set of LEDs. Each time it receives a packet it flashes the packet received LED. Likewise each time it transmits a packet it flashes the LED when it is acknowledged by the base station. Finally the IR transmitter LED will blink when the player presses the push button on the controller. This means that the push button was successfully detected as pushed by the base station, the packet arrived at the roomba, and the roomba deciphered the packet correctly to determine that it should fire the IR transmitter. Some of the other LEDs represented whether the zombie or human, using those we could test to see if the base station was properly changing roomba’s from human to zombie when the appropriate action was performed.
+
+Using manual methods such as these allowed us to test the system integrated as a whole. It is not possible to write `trace()` tests with so many moving pieces, and separate systems.
+
+## 4.10 Completed Roomba
+
+Figure X shows the completed roomba with both radios, the IR transmitter and receiver, and all of the LEDs.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image12.png" height="460px" />
+
+_Figure 18: Roomba Setup with Flashing LEDs_
+
+# 5.0 Android App
+
+An Android application was created to send velocity and rotation commands to the roomba. The user drags his/her finger across the screen and the application calculates how many pixels from the center the finger is to the edge of the app’s screen. Up/down maps to forwards/backwards and left/right maps to rotate left/rotate right. 
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image23.png" height="320px" />
+
+_Figure 19: The Completed Android Application’s User Interface_
+
+The following video demonstrates the Android app controlling the roomba over bluetooth!
+
+[![Bluetooth Controlling Roomba Video](http://img.youtube.com/vi/0LbMU15FPRY/0.jpg)](http://www.youtube.com/watch?v=0LbMU15FPRY)
+
+## 5.1 Tracking the User’s Finger
+
+The main activity in the application implements the View.onTouchListener interface and the corresponding `onTouch(View v, MotionEvent event)` function. The MotionEvent object provides information about what type of event has occurred: 
+
+* `ACTION_DOWN`
+* `ACTION_MOVE`
+* `ACTION_UP`
+
+On `ACTION_DOWN` and `ACTION_MOVE` the app begins tracking the finger and sending roomba commands over bluetooth. The finger’s location is mapped to a velocity and rotation such that near the edge is maximum speed/rotation and near the middle means no speed/rotation. A generous space of 50 by 50 pixels at the center is used for stop commands as the finger location is not 100% accurate. Later when the user lifts their finger on `ACTION_UP` the app also sends roomba stop commands with zero velocity and rotation.
+
+## 5.2 Mapping the Finger to Roomba Commands
+
+The pixel differences are translated to a value between [65, 85] or the characters [‘A’, ‘U’] in ascii for both roomba velocity and roomba rotation. Since the roomba’s bluetooth driver can only read data in 1 byte [0, 256] at a time, it was decided that only ascii characters less than 8 bits should be sent. However, many of the ascii characters are not visible (newlines, bell sound, NUL, etc) so in the interest of ease of debugging and logging, only visible characters were chosen to be sent. In order to map the received byte into the range [-10, 10], 75 was subtracted from the received byte.
+
+Roomba velocity is between [-500, 500]:
+
+`velocity = (received_byte - 75) * 50;`
+
+Roomba rotation is between [-2000, 2000]:
+
+`rotation = (received_byte - 75) * 200;`
+
+## 5.3 Using Bluetooth
+
+The app also handles requesting the user to turn on bluetooth if it is not turned on, searching for the roomba’s bluetooth radio, and prompting the user to pair with the radio using the correct pin. If the user follows all of the instructions, the app will automatically connect to the bluetooth radio and begin transmitting roomba commands once the user starts moving their finger. All instructions were created by using Android intents in the main activity.
+
