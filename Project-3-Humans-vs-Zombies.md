@@ -516,11 +516,11 @@ The following video shows connecting to the bluetooth and controlling the roomba
 
 # 8.0 Appendix
 
-In order to use Arduino in Atmel Studio there are several steps that need to be taken. This is necessary because we use the HardwareSerial library in Arduino to communicate over UART with the bluetooth radio. Unfortunately the uart.cpp file provided for communication with the roomba is hard-coded to only use Serial1 (RX1/TX1). Arduino allows us to use any of the 4 UARTs on the ATMega2560 and we are using Serial2 with the bluetooth radio.
+In order to use Arduino in Atmel Studio there are several steps that need to be taken. This is necessary because we use the HardwareSerial library in Arduino to communicate over UART with the bluetooth radio. Unfortunately the `uart.cpp` file provided for communication with the roomba is hard-coded to only use `Serial1 (RX1/TX1)`. Arduino allows us to use any of the 4 UARTs on the ATMega2560 and we are using `Serial2` with the bluetooth radio.
 
 Compiling and Linking Arduino in Atmel Studio
 
-Since Arduino usually provides the main() function, special care needs to be taken to initialize Arduino correctly. “Arduino.h” needs to be included and the init() function must be called before any other Arduino libraries are used. The main reason we wanted Arduino support was to use the Serial libraries: SoftwareSerial and HardwareSerial so that Arduino does the heavy lifting for communication or UART. The following tutorial also assisted us in adding Arduino support to our RTOS. 
+Since Arduino usually provides the `main()` function, special care needs to be taken to initialize Arduino correctly. “Arduino.h” needs to be included and the `init()` function must be called before any other Arduino libraries are used. The main reason we wanted Arduino support was to use the Serial libraries: SoftwareSerial and HardwareSerial so that Arduino does the heavy lifting for communication or UART. The following tutorial also assisted us in adding Arduino support to our RTOS. 
 
 Located [here](http://www.engblaze.com/tutorial-using-atmel-studio-6-with-arduino-projects/).
 
