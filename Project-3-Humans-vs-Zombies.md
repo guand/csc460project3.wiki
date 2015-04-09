@@ -1,1 +1,20 @@
 # Introduction
+In the final project of CSC 460 we teamed up with 3 other groups to create a game of Humans vs. Zombies (HvZ). Each of the groups controlled an IRobot's Create2 robot using a common base station which managed the overall game state, and sent joystick controller input. Any autonomous functionality was the responsibility of each group created independently. 
+
+The other groups we collaborated with are:
+
+* [Simon Diemert](https://github.com/sdiemert/CSC460Project3) and [Scott Low](https://github.com/scottlow)
+* [Paul Moon](https://github.com/paulmoon/) and [Jordan Yu](https://github.com/Stymphalian)
+* [Justin Guze](https://github.com/jguze) and [Paul Hunter](https://github.com/paulhunter/)
+
+Additional information can be found on each of their github wiki pages.
+
+## 1.1 Game Overview
+
+Humans vs. Zombies is a modified version of tag with 2 sides: humans and zombies. Humans win by surviving for a pre-determined time period, and zombies win when they have “infected” or turned every human into a zombie. Because of the small number of roomba’s we start with one zombie and three humans. The humans and zombie are chosen by the base station when the game is initialized.
+
+In our game humans use the IR transmitters as “guns” which “stun” the zombies for a period of time. Zombies cannot be killed only stunned, however, each time a zombie is stunned the length of time they are stunned for increases. While stunned a zombie cannot move thus giving the human roomba time to move away.
+
+Human players start with a “shield” which allows them to take one hit from a zombie without becoming infected. After a period of time the shield will refresh, but if hit again the human will turn into a zombie.
+
+A common base station provides the controllers which drive the each team’s roomba, and some teams have also implemented autonomous functionality such as wall detection. The following video shows how the game works.
