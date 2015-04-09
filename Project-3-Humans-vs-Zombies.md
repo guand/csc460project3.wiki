@@ -226,14 +226,16 @@ _Table 2: nRF24L01 Pin Layout_
 
 ### 4.2.1 Game Packet
 
-`typedef struct _game_t {`
-    `uint8_t sender_address[5];`
-    `uint8_t velocity_x;`
-    `uint8_t velocity_y;`
-    `uint8_t servo_velocity_x;`
-    `uint8_t servo_velocity_y;`
-    `uint8_t button;`
-`} pf_game_t;`
+```
+typedef struct _game_t {
+    uint8_t sender_address[5];
+    uint8_t velocity_x;
+    uint8_t velocity_y;
+    uint8_t servo_velocity_x;
+    uint8_t servo_velocity_y;
+    uint8_t button;
+} pf_game_t;
+```
 
 The roomba receives game packets from the base station with information about the joystick velocities, and the push button’s state. Servo data has also been included for the group’s who added a servo to the top of their roomba.
 
@@ -274,3 +276,53 @@ _Figure 12: IR Emitter and Receiver layout of the Roomba Controller_
 | 2.2 KΩ ± 5% Resistor | Digital Pin 44     | Resistor      |
 
 _Table 3: IR Emitter and Receiver Pin Layout_
+
+### 4.4.1 IR Emitter
+
+The IR receiver is to indicate to the players roomba that it has been hit by another roomba and it tells the roomba whether it should change its current state based on the other roomba it hit. It was added by our group members [Simon Diemert](https://github.com/sdiemert/CSC460Project3) and [Scott Low](https://github.com/scottlow) to read the IR value transmitted by IR emitter and determine if the appropriate roomba hit our roomba. When our roomba is hit an interrupt occurs and calls the function `ir_rxhandler()` located in our main.cpp. As they implemented this functionality more can be found on their report. 
+
+## 4.5 Roomba Music
+
+We added music to our roomba to play on initialization of the game as well as when the roomba restarts. The music it plays is depends on the team that the roomba is on. The music API is located in the files roomba_music.cpp and roomba_music.h and was provided by [Paul Moon](https://github.com/paulmoon/) and [Jordan Yu](https://github.com/Stymphalian)’s team from our group. More information on it can be found in their report located at [here](https://github.com/paulmoon/csc460). We load the music notes and play the song on the Roomba after it receives a packet from the base station. A flag is used to ensure it only does it once. On initialization a human roomba will play Zelda’s Lost Woods and a zombie roomba will play Mario’s Death Theme. When a human turns into a zombie it will also play Mario’s Death Theme. The figure below shows our block of code to determine what song to load and play.
+
+[![Game Logic Hit and Music](http://img.youtube.com/vi/tz0UCcf1tv8/0.jpg)](http://www.youtube.com/watch?v=tz0UCcf1tv8)
+
+```
+void load_death_music() {
+	roomba_music_song_t death_song;
+	death_song.len = 0;
+	death_song.song_num = 1;
+	if (roomba.team == ZOMBIE) {
+    	Roomba_Music_add_note( & death_song, 83, 9);
+    	Roomba_Music_add_note( & death_song, 90, 18);
+    	Roomba_Music_add_note( & death_song, 89, 9);
+    	Roomba_Music_add_note( & death_song, 89, 9);
+    	Roomba_Music_add_note( & death_song, 88, 9);
+    	Roomba_Music_add_note( & death_song, 86, 9);
+    	Roomba_Music_add_note( & death_song, 84, 9);
+    	Roomba_Music_add_note( & death_song, 88, 9);
+    	Roomba_Music_add_note( & death_song, 88, 9);
+    	Roomba_Music_add_note( & death_song, 84, 9);
+	} else {
+    	Roomba_Music_add_note( & death_song, 89, 9);
+    	Roomba_Music_add_note( & death_song, 81, 9);
+    	Roomba_Music_add_note( & death_song, 83, 9);
+    	Roomba_Music_add_note( & death_song, 89, 9);
+    	Roomba_Music_add_note( & death_song, 81, 9);
+    	Roomba_Music_add_note( & death_song, 83, 9);
+    	Roomba_Music_add_note( & death_song, 89, 9);
+    	Roomba_Music_add_note( & death_song, 81, 9);
+    	Roomba_Music_add_note( & death_song, 83, 9);
+    	Roomba_Music_add_note( & death_song, 84, 9);
+    	Roomba_Music_add_note( & death_song, 88, 9);
+    	Roomba_Music_add_note( & death_song, 83, 9);
+    	Roomba_Music_add_note( & death_song, 84, 9);
+    	Roomba_Music_add_note( & death_song, 83, 9);
+    	Roomba_Music_add_note( & death_song, 91, 9);
+    	Roomba_Music_add_note( & death_song, 88, 9);
+	}
+	Roomba_Music_load_song( & death_song);
+}
+```
+
+_Figure 13: Playing Music on the Roomba_
