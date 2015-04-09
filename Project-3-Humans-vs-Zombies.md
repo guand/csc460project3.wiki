@@ -450,7 +450,7 @@ _Figure 18: Roomba Setup with Flashing LEDs_
 
 An Android application was created to send velocity and rotation commands to the roomba. The user drags his/her finger across the screen and the application calculates how many pixels from the center the finger is to the edge of the app’s screen. Up/down maps to forwards/backwards and left/right maps to rotate left/rotate right. 
 
-<img src="https://github.com/guand/csc460project3/blob/master/images/image23.png" height="320px" />
+<img src="https://github.com/guand/csc460project3/blob/master/images/image07.png" height="460px" />
 
 _Figure 19: The Completed Android Application’s User Interface_
 
@@ -484,3 +484,20 @@ Roomba rotation is between [-2000, 2000]:
 
 The app also handles requesting the user to turn on bluetooth if it is not turned on, searching for the roomba’s bluetooth radio, and prompting the user to pair with the radio using the correct pin. If the user follows all of the instructions, the app will automatically connect to the bluetooth radio and begin transmitting roomba commands once the user starts moving their finger. All instructions were created by using Android intents in the main activity.
 
+| Turning on Bluetooth     | Pairing Prompt |
+| ------------------------ | -------------- |
+|<img src="https://github.com/guand/csc460project3/blob/master/images/image21.png" height="460px" />|<img src="https://github.com/guand/csc460project3/blob/master/images/image08.png" height="460px" />|
+
+_Figure 20: Turning on Bluetooth and Prompting the User to Pair with RoombaBluetooth_
+
+| Pairing Request     | Connecting Bluetooth |
+| ------------------------ | -------------- |
+|<img src="https://github.com/guand/csc460project3/blob/master/images/image20.png" height="460px" />|<img src="https://github.com/guand/csc460project3/blob/master/images/image07.png" height="460px" />|
+
+_Figure 21: Pairing and Connecting to RoombaBluetooth_
+
+## 5.4 Android Bluetooth Driver
+
+`BluetoothChatService.java` was used to handle bluetooth communication once the application was connected. It is an open source library under the Apache license provided by developer.android.com for anyone’s use. 
+
+Located [here](https://developer.android.com/samples/BluetoothChat/src/com.example.android.bluetoothchat/BluetoothChatService.html).
