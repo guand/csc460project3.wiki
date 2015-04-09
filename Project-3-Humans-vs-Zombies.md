@@ -42,3 +42,17 @@ The roomba was controlled by the ATMega2560 which has a microcontroller running 
 * Breadboard Power Supply (YwRobot) - provided power to the breadboard
 * nRF24L01+Module - a radio that sends and receives packets
 * HC-06 Bluetooth - a bluetooth radio used to receive commands from the phone
+
+**iRobot Roomba Create-2**
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image14.png" height="200px" />
+
+The iRobot Roomba Create-2 is the roomba we use in the lab for project 3. It has an Arduino microcontroller mounted on top of it so that we can use both radios to transmit and receive packets from our ATMega 2560 microcontroller/Samsung Galaxy Nexus to control the roomba using information from iRobot’s API. 
+
+**Samsung Galaxy Nexus**
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image06.png" height="200px" />
+
+The Samsung Galaxy Nexus was used to connect to the bluetooth radio and send movement commands (velocity and rotation) to the roomba. An Android app was created which tracked the user’s finger on the screen and mapped the movement to the desired roomba movement.
+
+## 1.3 Software
