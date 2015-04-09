@@ -223,3 +223,19 @@ _Figure 11: nRF24L01 Radio layout of the Roomba Controller_
 | VCC		| Digital 47	| Power       |
 
 _Table 2: nRF24L01 Pin Layout_
+
+### 4.2.1 Game Packet
+
+`typedef struct _game_t {`
+    `uint8_t sender_address[5];`
+    `uint8_t velocity_x;`
+    `uint8_t velocity_y;`
+    `uint8_t servo_velocity_x;`
+    `uint8_t servo_velocity_y;`
+    `uint8_t button;`
+`} pf_game_t;`
+
+The roomba receives game packets from the base station with information about the joystick velocities, and the push button’s state. Servo data has also been included for the group’s who added a servo to the top of their roomba.
+
+## 4.3 Roomba Interface
+We interfaced with the roomba using the onboard serial port which is documented on Neil’s website [nrqm.ca](http://nrqm.ca/). The roomba designers also have an open interface specification which explains the different commands that can be sent location [here](http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf). Ultimately we used the provided roomba.cpp and roomba.h to create command packets and send them to the roomba. The serial port also provides power to the ATMega2560, however, the power provided is 15-17V. In order to lower the voltage to 5V we a 7805 power regulator circuit which is described [here](http://www.engineersgarage.com/electronic-components/7805-voltage-regulator-ic).
