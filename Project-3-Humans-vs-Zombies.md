@@ -501,3 +501,42 @@ _Figure 21: Pairing and Connecting to RoombaBluetooth_
 `BluetoothChatService.java` was used to handle bluetooth communication once the application was connected. It is an open source library under the Apache license provided by developer.android.com for anyone’s use. 
 
 Located [here](https://developer.android.com/samples/BluetoothChat/src/com.example.android.bluetoothchat/BluetoothChatService.html).
+
+# 6.0 Conclusion
+
+Project 3 was a very difficult, but fun experience. In the end we managed to build a roomba which played a game of HvZ with three other players. Using an RTOS created in project 2 we built a base station to manage a game of HvZ over a radio, and to control a roomba over the serial port interface. However, from our experience we found several bugs with the RTOS we used and had to make design decisions to avoid periodic tasks which triggered the bugs. For this reason we tried to only use system and round robin tasks. Many times it was difficult to debug whether the base station or roomba was having issues. After we added the three LEDs that showed the current roomba state (receiving a packet, transmitting, or firing IR) it become significantly easier to determine what the issue was when the eventually cropped up. Despite these setbacks we enjoyed the project so much that we even added bluetooth support and created an Android application to control our roomba with our phones. Next we added music that played on initialization depending on the team the roomba player was on, as well as when a human player switched into a zombie. Finally, we added autonomous support so that when the roomba bumped into something it would automatically turn itself around approximately 180 degrees before continuing to play the game.
+
+# 7.0 Connect to Roomba with Bluetooth over the Internet
+
+The Repository with our server code is located [here](https://github.com/guand/Rest-server-roomba-bluetooth).
+
+The following video shows connecting to the bluetooth and controlling the roomba through a server.
+
+[![Connect to Bluetooth Controller through a Server](http://img.youtube.com/vi/RueqotAlrpQ/0.jpg)](http://www.youtube.com/watch?v=RueqotAlrpQ)
+
+# 8.0 Appendix
+
+In order to use Arduino in Atmel Studio there are several steps that need to be taken. This is necessary because we use the HardwareSerial library in Arduino to communicate over UART with the bluetooth radio. Unfortunately the uart.cpp file provided for communication with the roomba is hard-coded to only use Serial1 (RX1/TX1). Arduino allows us to use any of the 4 UARTs on the ATMega2560 and we are using Serial2 with the bluetooth radio.
+
+Compiling and Linking Arduino in Atmel Studio
+
+Since Arduino usually provides the main() function, special care needs to be taken to initialize Arduino correctly. “Arduino.h” needs to be included and the init() function must be called before any other Arduino libraries are used. The main reason we wanted Arduino support was to use the Serial libraries: SoftwareSerial and HardwareSerial so that Arduino does the heavy lifting for communication or UART. The following tutorial also assisted us in adding Arduino support to our RTOS. 
+
+http://www.engblaze.com/tutorial-using-atmel-studio-6-with-arduino-projects/
+
+**Arduino Setup**
+
+1. Download and Install the Arduino IDE
+2. Compile any Arduino project and copy the core files from the temp directory
+`C:Users\{Your User}\AppData\Local\Temp\buildXXXXXXXXXXX.tmp`
+3. Find the `core.a` file in this directory and rename is `libcore.a`
+
+**Atmel Studio Setup**
+
+4. In the C++ Compiler symbol settings, add these symbols `**F_CPU=16000000L**`
+`**ARDUINO=163**`
+5. In the C++ Compiler directory settings, add these directories for the `Arduino.h` and `pins_arduino.h` files `**{Your Install Location}\Arduino\hardware\arduino\avr\cores\arduino**` {Your `**Install Location}\Arduino\hardware\arduino\avr\variants\standard**`
+6. In the C++ Compiler optimization settings, select “Optimize for size” because Arduino is a large library, Add `-fdata-sections` to the additional compilation flags
+7. In the C++ Linker directories settings, add an entry for “core” and add the location of the `libcore.a` file
+
+Congratulations! Arduino can now be used in your Atmel Studio programs.
