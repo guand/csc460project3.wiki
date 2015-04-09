@@ -522,7 +522,7 @@ Compiling and Linking Arduino in Atmel Studio
 
 Since Arduino usually provides the main() function, special care needs to be taken to initialize Arduino correctly. “Arduino.h” needs to be included and the init() function must be called before any other Arduino libraries are used. The main reason we wanted Arduino support was to use the Serial libraries: SoftwareSerial and HardwareSerial so that Arduino does the heavy lifting for communication or UART. The following tutorial also assisted us in adding Arduino support to our RTOS. 
 
-http://www.engblaze.com/tutorial-using-atmel-studio-6-with-arduino-projects/
+Located [here](http://www.engblaze.com/tutorial-using-atmel-studio-6-with-arduino-projects/).
 
 **Arduino Setup**
 
