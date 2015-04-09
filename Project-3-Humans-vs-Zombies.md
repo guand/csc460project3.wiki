@@ -349,8 +349,25 @@ Trace tests were created to mock the bumper sensor byte and see if the roomba re
 
 ## 4.7 RTOS Task Scheduling
 
-When the ATMega2560 is first powered on we go through the process of initializing all of the components. First the bluetooth radio is initialized by setting up the PIN and giving it a name. Next we initialize the radio by power cycling it and setting the radio’s address. Finally we initialize the roomba with `Roomba_Init()` and we turn on the LEDs. All of these operations occur in the first system task r_main().
+When the ATMega2560 is first powered on we go through the process of initializing all of the components. First the bluetooth radio is initialized by setting up the PIN and giving it a name. Next we initialize the radio by power cycling it and setting the radio’s address. Finally we initialize the roomba with `Roomba_Init()` and we turn on the LEDs. All of these operations occur in the first system task `r_main()`.
 
 Next we create three services: `radio_receive_service`, `bluetooth_receive_service`, and `ir_receive_service`. These services encapsulate the process of retrieving packet data from the rest of the system, thus modularizing it. Tasks only need subscribe to these services to be awoken when new data is ready to be processed.
 
 Finally we create three round robin tasks to enable radio, bluetooth, and IR functionality. When a radio packet has arrived it is awoken by the publishing service. The radio immediately begins updating the game state, and if bluetooth is not currently connected, uses the joystick data as input. Like the radio task, the bluetooth task handles bluetooth data using the bluetooth_service. This is done by moving the received velocity and rotation values into global variables which are used as input the next time a roomba drive command is issued. Lastly the IR task is used to determine if we hit another roomba, and whether to fire the gun or not. The `IR_receive_service` awakens the `IR_task` when new IR data is available, and if the value is non-zero we know it is the ID of the enemy roomba which we hit with our gun.
+
+### 4.7.1 Radio Task Overview
+
+The following figure shows the states that the task goes through as it processes a packet. 
+
+First it waits for a packet to be published to the radio service and reads the packet data. It retrieves the joystick values and calls `Roomba_Drive()` with the corresponding velocity and rotation. If a servo is attached then the servo can also be controlled over PWM, however, our roomba does not use a servo. 
+
+Finally if any IR fire data is present in the packet, the IR service will be published to so it can provide the data to the IR task.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image09.png" height="500px" />
+
+_Figure 15: Radio Task State Machine_
+
+## 4.8 HC-06 Bluetooth Radio
+
+A bluetooth radio was added to our roomba controller so that it could receive inputs not from the base station. Ultimately an Android application was written to control the roomba with the player’s finger. The bluetooth radio was wired using two resistors to divide the voltage so that it could operate at 3.3V instead of 5V. We used the Serial2 (RX2/TX2) hardware UART port to send and receive data from the bluetooth radio. 
+
