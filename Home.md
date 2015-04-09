@@ -33,6 +33,7 @@ The roomba was controlled by the ATMega2560 which has a microcontroller running 
 <img src="https://github.com/guand/csc460project3/blob/master/images/image01.jpg" height="100px" />
 <img src="https://github.com/guand/csc460project3/blob/master/images/image02.jpg" height="100px" />
 <img src="https://github.com/guand/csc460project3/blob/master/images/image00.jpg" height="100px" />
+<img src="https://github.com/guand/csc460project3/blob/master/images/image13.gif" height="100px" />
 <img src="https://github.com/guand/csc460project3/blob/master/images/image26.png" height="100px" />
 <img src="https://github.com/guand/csc460project3/blob/master/images/image34.png" height="100px" />
 
