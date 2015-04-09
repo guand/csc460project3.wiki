@@ -239,3 +239,38 @@ The roomba receives game packets from the base station with information about th
 
 ## 4.3 Roomba Interface
 We interfaced with the roomba using the onboard serial port which is documented on Neil’s website [nrqm.ca](http://nrqm.ca/). The roomba designers also have an open interface specification which explains the different commands that can be sent location [here](http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf). Ultimately we used the provided roomba.cpp and roomba.h to create command packets and send them to the roomba. The serial port also provides power to the ATMega2560, however, the power provided is 15-17V. In order to lower the voltage to 5V we a 7805 power regulator circuit which is described [here](http://www.engineersgarage.com/electronic-components/7805-voltage-regulator-ic).
+
+### 4.3.1 Roomba Commands
+
+Once communication has been initialized, commands can be sent to the roomba. The commands include movement, retrieving sensor data, and music. First an OPCODE byte is sent followed by any data necessary to perform the command. The OPCODE can be referenced from the Open Interface specification mentioned above.
+
+### 4.3.2 Movement
+
+The drive command takes the drive OPCODE followed by 16 bits for the velocity and 16 bits for the rotation. The velocity is a value between [-500, 500] and the rotation is a value between [-2000, 2000]. 
+
+### 4.3.3 Sensors
+
+We query the sensors using the sensors OPCODE and a group number. The group represents a number of sensors together as it is not possible to ask for data from only a single sensor. The `roomba_sensor_data_t`  struct provided by the `Roomba_UpdateSensorPacket()` is used to get the sensor data.
+
+### 4.3.4 Ignoring Roomba Failsafes
+
+The roomba automatically detects problems such as stairs or when it is lifted and stops operation. However, this is not desired when a human player is controlling the roomba so we have gotten around this by sending the SAFE command at the beginning of every other roomba command. This makes the roomba ignore the failsafes until it is re-enabled or it is triggered again.
+
+## 4.4 IR Emitter and Receiver
+
+The IR emitter and IR receiver are used to shoot our gun and be hit by enemy roombas. 
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image11.png" height="320px" />
+
+_Figure 12: IR Emitter and Receiver layout of the Roomba Controller_
+
+| Pin Label     | Pin Connected | Pin Type    |
+| ------------- |---------------| ------------|
+| (Receiver) Source| Digital Pin 3     | Input      |
+| (Receiver) GND   | GND     | Ground      | 
+| (Receiver) VCC   | 5V    | Power      | 
+| (Emitter) Source | 2.2 KΩ ± 5% Resistor    | Output      | 
+| (Emitter) GND    | GND    | Ground       | 
+| 2.2 KΩ ± 5% Resistor | Digital Pin 44     | Resistor      |
+
+_Table 3: IR Emitter and Receiver Pin Layout_
