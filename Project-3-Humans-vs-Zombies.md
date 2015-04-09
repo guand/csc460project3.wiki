@@ -139,3 +139,17 @@ Since there were so many wires to the base station, a base station hub was used 
 <img src="https://github.com/guand/csc460project3/blob/master/images/image36.png" height="320px" />
 
 _Figure 5: Controller Hub Schematic_
+
+## 3.3 Complete Base Station
+
+The following figures 6 and 7 show the controller hub on the breadboard and the completed base station. The photos also show the ethernet cables which were used to keep the wires together.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image35.png" height="320px" />
+
+_Figure 6: Complete Controller Hub on Breadboard_
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image10.png" height="320px" />
+
+_Figure 7: Photo of Complete Base Station_
+
+# 4.0 Roomba Controller
