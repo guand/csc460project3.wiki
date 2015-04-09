@@ -510,9 +510,53 @@ Project 3 was a very difficult, but fun experience. In the end we managed to bui
 
 The Repository with our server code is located [here](https://github.com/guand/Rest-server-roomba-bluetooth).
 
+## 7.1 Server to Bluetooth Communication
 <img src="https://github.com/guand/csc460project3/blob/master/images/image38.png" height="460px" />
 
 _Figure 22: Communication to the Bluetooth through a Server_
+
+The diagram represents the communication method that the server used to talk to the bluetooth radio attached to the roomba. The server uses a http protocol with a REST layer on top of it. REST which stands for Representational State Transfer was used because of the simplicity of POST and GET type requests.
+
+## 7.2 Implementation of the Server
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image39.jpg" height="320px" />
+
+The server was built with NodeJS + Express for its easy implementation of a REST framework. The server was run on a 14.04 Ubuntu Operating System, but since NodeJS works on multiple operating system I see no reason why the server will not work on Windows or OSX operating systems.
+
+Basic installation and implementation process of the server is as follows:
+1. Git clone the following repo located: [here](https://github.com/guand/Rest-server-roomba-bluetooth)
+2. Make sure [NodeJS](https://nodejs.org/) is installed.
+3. Once the repo is cloned and NodeJS is installed go into the folder and perform `npm install` command.
+4. `bluetooth-serial-port` one of the npm packages has prerequisite requirements stated on their [repository](https://github.com/eelcocramer/node-bluetooth-serial-port).
+
+## 7.3 Server Usage
+
+The implementation of the server is very basic and only has two commands.
+
+`GET: /connect`
+
+This command will initiate the connection between the servers bluetooth and the roomba's bluetooth radio.
+
+`POST: /move`
+
+This a POST which means the user will send data to the server and the server will translate the data and send it to the roomba's bluetooth radio to make it move.
+A example of the JSON object that the POST takes in:
+
+```
+{
+ "speed": "A",
+ "rotation": "K"
+}
+```
+
+As you can see POST takes in characters, the reasoning for this is explained in Section 5.2.
+
+## 7.4 Server Testing
+
+We used the Chrome App [Advanced REST client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo) to test if the server was receiving our responses or not.
+This way we could hit the server with both GET and POST type requests.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image41.png" height="320px" />
 
 The following video shows connecting to the bluetooth and controlling the roomba through a server.
 
