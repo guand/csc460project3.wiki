@@ -24,4 +24,6 @@ A common base station provides the controllers which drive the each team’s roo
 ## 1.2 Hardware
 **Arduino 2560 Mega**
 
+<img src="https://github.com/guand/csc460project3/blob/master/images/image31.png" height="200px" />
+
 The roomba was controlled by the ATMega2560 which has a microcontroller running at 16MHz. The board has 54 pins with 15 that can be used for PWM. One LED connected to pin 13 was primarily used to flash RTOS errors at the user. Other features include 4 UARTs (serial ports), a USB port, a power jack, and a mechanical button that resets the board.
