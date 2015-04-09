@@ -1,4 +1,31 @@
-# Introduction
+#### Table of Contents  
+##### [1.0 Introduction](#Introduction)
+ * [1.1 Game Overview](#Game)
+ * [1.2 Hardware](#Hardware)
+ * [1.3 Software](#Software)
+
+##### [2.0 System Overview](#System)
+
+##### [3.0 Base Station](#Base)
+* [3.1 Base Station Components](#Components)
+* [3.2 Joystick Controllers](#Joystick)
+* [3.3 Complete Base Station](#Complete)
+
+##### [4.0 Roomba Controller](#Roomba)
+* [4.1 Roomba LEDs](#LEDs)
+  * [4.1.1 Resistors](#Resistors)
+* [4.2 nRF24L01 Radio](#nRF24L01)
+  * [4.2.1 Game Packet](#Packet)
+* [4.3 Roomba Interface](#Interface)
+  * [4.3.1 Roomba Commands](#Commands)
+  * 
+
+
+
+
+
+<a name="Introduction"/>
+# 1.0 Introduction
 In the final project of CSC 460 we teamed up with 3 other groups to create a game of Humans vs. Zombies (HvZ). Each of the groups controlled an IRobot's Create2 robot using a common base station which managed the overall game state, and sent joystick controller input. Any autonomous functionality was the responsibility of each group created independently. 
 
 The other groups we collaborated with are:
@@ -8,7 +35,7 @@ The other groups we collaborated with are:
 * [Justin Guze](https://github.com/jguze) and [Paul Hunter](https://github.com/paulhunter/)
 
 Additional information can be found on each of their github wiki pages.
-
+<a name="Game"/>
 ## 1.1 Game Overview
 
 Humans vs. Zombies is a modified version of tag with 2 sides: humans and zombies. Humans win by surviving for a pre-determined time period, and zombies win when they have “infected” or turned every human into a zombie. Because of the small number of roomba’s we start with one zombie and three humans. The humans and zombie are chosen by the base station when the game is initialized.
@@ -20,7 +47,7 @@ Human players start with a “shield” which allows them to take one hit from a
 A common base station provides the controllers which drive the each team’s roomba, and some teams have also implemented autonomous functionality such as wall detection. The following video shows how the game works.
 
 [![Team Roomba Video](http://img.youtube.com/vi/rHvumUfkcDA/0.jpg)](http://www.youtube.com/watch?v=rHvumUfkcDA)
-
+<a name="Hardware"/>
 ## 1.2 Hardware
 **Arduino 2560 Mega**
 
@@ -55,7 +82,7 @@ The iRobot Roomba Create-2 is the roomba we use in the lab for project 3. It has
 <img src="https://github.com/guand/csc460project3/blob/master/images/image06.jpg" height="320px" />
 
 The Samsung Galaxy Nexus was used to connect to the bluetooth radio and send movement commands (velocity and rotation) to the roomba. An Android app was created which tracked the user’s finger on the screen and mapped the movement to the desired roomba movement.
-
+<a name="Software"/>
 ## 1.3 Software
 
 **Atmel Studio**
@@ -102,7 +129,7 @@ Android Studio v1.1.0 was used to create an Android application which communicat
 **RTOS**
 
 We used Paul Hunter and Justin Guze’s RTOS from project 2 on our roomba as well as on the base station. It is located [here](https://github.com/paulhunter/csc460/tree/master/Project2/rtos).
-
+<a name="System"/>
 # 2.0 System Overview
 
 The system consists of five ATMega2560 boards: four roombas and one base station. The base station manages the state of the gameplay as well as the input from the four controllers. All communication is through the radio sending a game packet to each roomba.
@@ -110,7 +137,7 @@ The system consists of five ATMega2560 boards: four roombas and one base station
 <img src="https://github.com/guand/csc460project3/blob/master/images/image03.png" height="320px" />
 
 _Figure 1: Block Diagram of the Overall System_
-
+<a name="Base"/>
 # 3.0 Base Station
 
 The base station interfaces with four custom built controllers each consisting of two joysticks and a push button. Each time can determine how to use the various inputs in their roomba, as the base station merely reads the value of each input and includes it in the game packet. A picture of one of the controllers is shown below.
@@ -118,7 +145,7 @@ The base station interfaces with four custom built controllers each consisting o
 <img src="https://github.com/guand/csc460project3/blob/master/images/image28.png" height="320px" />
 
 _Figure 2: Custom Joystick Controller_
-
+<a name="Components">
 ## 3.1 Base Station Components
 
 A total of 8 joysticks and 4 push buttons were connected to the ATMega2560 base station. Furthermore, a nRF24L01 radio was needed to communicate with the roombas, and several LEDs were included for debugging and game state indication. 
@@ -126,7 +153,7 @@ A total of 8 joysticks and 4 push buttons were connected to the ATMega2560 base 
 <img src="https://github.com/guand/csc460project3/blob/master/images/image19.png" height="320px" />
 
 _Figure 3: Block Diagram for Base Station_
-
+<a name="Joystick">
 ## 3.2 Joystick Controllers
 
 Each controller consists of two joysticks, a push button, and an LED indicator as well. The wiring diagram is shown below in figure 4; note that the pull-up resistor is missing for the push button.
@@ -140,7 +167,7 @@ Since there were so many wires to the base station, a base station hub was used 
 <img src="https://github.com/guand/csc460project3/blob/master/images/image36.png" height="320px" />
 
 _Figure 5: Controller Hub Schematic_
-
+<a name="Complete">
 ## 3.3 Complete Base Station
 
 The following figures 6 and 7 show the controller hub on the breadboard and the completed base station. The photos also show the ethernet cables which were used to keep the wires together.
@@ -152,7 +179,7 @@ _Figure 6: Complete Controller Hub on Breadboard_
 <img src="https://github.com/guand/csc460project3/blob/master/images/image10.png" height="320px" />
 
 _Figure 7: Photo of Complete Base Station_
-
+<a name="Roomba">
 # 4.0 Roomba Controller
 
 Each Roomba has an ATMega2560 attached to it and communicates with the Roomba using the serial connection with the Open Interface protocol. Attached to the Roomba is a nRF24L01 radio and a Bluetooth Radio which are used to communicate with the Base station control the movement of the Roomba.
@@ -166,7 +193,7 @@ The overall communication between the roombas and base station is shown in figur
 <img src="https://github.com/guand/csc460project3/blob/master/images/image16.png" height="320px" />
 
 _Figure 9: Sequence Diagram of the Overall System Communication_
-
+<a name="LEDs">
 ## 4.1 Roomba LEDs
 
 Each roomba has six LEDs which describe its current state. Three LEDs are used for debugging purposes and they flash in certain situations: receiving a packet from the base station, transmitting a packet, and firing the IR transmitter. These LEDs are a great assistance in determining if each roomba is connected to the base station, and whether commands are being interpreted correctly; for example, flashing the IR transmitter LED when the user pushes the push button to fire their gun.
@@ -188,7 +215,7 @@ _Figure 10: LED Layout of the Roomba Controller_
 | Digital 34    | Yellow LED    | 2.2 KΩ ± 5% | Effect Pin      |
 
 _Table 1: LED Pin Layout_
-
+<a name="Resistors">
 ### 4.1.1 Resistors
 
 <img src="https://github.com/guand/csc460project3/blob/master/images/image30.jpg" height="110px" />
@@ -199,7 +226,7 @@ _2.1 KΩ ± 1% tolerance_
 _1.0 KΩ ± 5% tolerance_
 
 These resistors are used for reducing the currents that flow through it. The 2.2 and 2.1 KΩ resistors are used for the LEDs so there is not too much current going to them. As well as using 2.2KΩ in conjunction with 1.0 KΩ for the Bluetooth radio to reduce the amount of current going through it.
-
+<a name="nRF24L01">
 ## 4.2 nRF24L01 Radio
 
 Our current setup for the Radio communication foundation come from files prepared by Neil and Daniel. The files for the radio communication come from `radio.cpp`, `radio.h`, `packet.h`, `spi.cpp`, `spi.h` files. The radio is connected to the ATMega2560 in the same way as in project 1 phase 2, and it sends a modified packet structure we call the game packet. 
@@ -224,7 +251,7 @@ _Figure 11: nRF24L01 Radio layout of the Roomba Controller_
 | VCC		| Digital 47	| Power       |
 
 _Table 2: nRF24L01 Pin Layout_
-
+<a name="Packet">
 ### 4.2.1 Game Packet
 
 ```
@@ -239,10 +266,10 @@ typedef struct _game_t {
 ```
 
 The roomba receives game packets from the base station with information about the joystick velocities, and the push button’s state. Servo data has also been included for the group’s who added a servo to the top of their roomba.
-
+<a name="Interface">
 ## 4.3 Roomba Interface
 We interfaced with the roomba using the onboard serial port which is documented on Neil’s website [nrqm.ca](http://nrqm.ca/). The roomba designers also have an open interface specification which explains the different commands that can be sent location [here](http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf). Ultimately we used the provided roomba.cpp and roomba.h to create command packets and send them to the roomba. The serial port also provides power to the ATMega2560, however, the power provided is 15-17V. In order to lower the voltage to 5V we a 7805 power regulator circuit which is described [here](http://www.engineersgarage.com/electronic-components/7805-voltage-regulator-ic).
-
+<a name="Commands">
 ### 4.3.1 Roomba Commands
 
 Once communication has been initialized, commands can be sent to the roomba. The commands include movement, retrieving sensor data, and music. First an OPCODE byte is sent followed by any data necessary to perform the command. The OPCODE can be referenced from the Open Interface specification mentioned above.
