@@ -51,7 +51,7 @@
 * [7.3 Server Commands](#ServerCommands)
 * [7.4 Server Testing](#ServerTesting)
 
-#### [8.0 Appendix]
+#### [8.0 Appendix](#Appendix)
 
 <a name="Introduction"/>
 # 1.0 Introduction
