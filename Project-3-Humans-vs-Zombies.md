@@ -56,3 +56,19 @@ The iRobot Roomba Create-2 is the roomba we use in the lab for project 3. It has
 The Samsung Galaxy Nexus was used to connect to the bluetooth radio and send movement commands (velocity and rotation) to the roomba. An Android app was created which tracked the user’s finger on the screen and mapped the movement to the desired roomba movement.
 
 ## 1.3 Software
+
+**Atmel Studio**
+
+Atmel Studio v6.2 is an IDE powered by Visual Studio used for developing programs for ARM and AVR microcontrollers. It provides a framework for compiling to ATMega2560 as the libraries have definitions for all the ports/pins, cpu speed, etc. We have added C++ compiler and linker settings so we can use some of the Arduino functionality in our project.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image15.jpg" height="360px" />
+
+**Arduino IDE**
+
+The Arduino IDE v1.6.3 is a cross-platform java application which makes it easy to write and upload code to the ATMega2560, as well as any other Arduino board. 
+
+Unfortunately, the IDE assumes your code wants to be called in a loop as fast as possible which is not possible in the RTOS we are using which requires control over the entire program, including main().
+
+For these reasons, we switched to Atmel Studio instead.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image17.jpg" height="360px" />
