@@ -18,3 +18,5 @@ In our game humans use the IR transmitters as “guns” which “stun” the zo
 Human players start with a “shield” which allows them to take one hit from a zombie without becoming infected. After a period of time the shield will refresh, but if hit again the human will turn into a zombie.
 
 A common base station provides the controllers which drive the each team’s roomba, and some teams have also implemented autonomous functionality such as wall detection. The following video shows how the game works.
+
+[![Team Roomba Video](http://img.youtube.com/vi/rHvumUfkcDA/0.jpg)](http://www.youtube.com/watch?v=rHvumUfkcDA)
