@@ -533,9 +533,9 @@ http://www.engblaze.com/tutorial-using-atmel-studio-6-with-arduino-projects/
 
 **Atmel Studio Setup**
 
-4. In the C++ Compiler symbol settings, add these symbols `**F_CPU=16000000L**`
-`**ARDUINO=163**`
-5. In the C++ Compiler directory settings, add these directories for the `Arduino.h` and `pins_arduino.h` files `**{Your Install Location}\Arduino\hardware\arduino\avr\cores\arduino**` {Your `**Install Location}\Arduino\hardware\arduino\avr\variants\standard**`
+4. In the C++ Compiler symbol settings, add these symbols `F_CPU=16000000L`
+`ARDUINO=163`
+5. In the C++ Compiler directory settings, add these directories for the `Arduino.h` and `pins_arduino.h` files `{Your Install Location}\Arduino\hardware\arduino\avr\cores\arduino` `{Your Install Location}\Arduino\hardware\arduino\avr\variants\standard`
 6. In the C++ Compiler optimization settings, select “Optimize for size” because Arduino is a large library, Add `-fdata-sections` to the additional compilation flags
 7. In the C++ Linker directories settings, add an entry for “core” and add the location of the `libcore.a` file
 
