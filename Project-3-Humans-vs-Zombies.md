@@ -61,7 +61,7 @@ The Samsung Galaxy Nexus was used to connect to the bluetooth radio and send mov
 
 Atmel Studio v6.2 is an IDE powered by Visual Studio used for developing programs for ARM and AVR microcontrollers. It provides a framework for compiling to ATMega2560 as the libraries have definitions for all the ports/pins, cpu speed, etc. We have added C++ compiler and linker settings so we can use some of the Arduino functionality in our project.
 
-<img src="https://github.com/guand/csc460project3/blob/master/images/image15.jpg" height="360px" />
+<img src="https://github.com/guand/csc460project3/blob/master/images/image15.png" height="360px" />
 
 **Arduino IDE**
 
@@ -71,4 +71,36 @@ Unfortunately, the IDE assumes your code wants to be called in a loop as fast as
 
 For these reasons, we switched to Atmel Studio instead.
 
-<img src="https://github.com/guand/csc460project3/blob/master/images/image17.jpg" height="360px" />
+<img src="https://github.com/guand/csc460project3/blob/master/images/image17.png" height="360px" />
+
+**AVRDude**
+
+AVRDude is a command line tool which flashes the compiled .hex file to the ATMega2560’s program memory.It is bundled with the Arduino IDE so we added it as an external tool in Atmel Studio.
+
+The command points to the AVRDude executable:
+
+>C:\Program Files (x86)\Arduino\hardware\tools\avr\bin\avrdude.exe
+
+The arguments specify which board architecture is being flashed, the USB port, the baud rate, and the location of the hex file:
+
+>-C "C:\Program Files (x86)\Arduino\hardware\tools\avr\etc\avrdude.conf" 
+-v -v -p m2560 -c wiring -P \\.\COM8 -b115200 -D -U flash:w:"$(ProjectDir)\Debug\YourProjectName.hex":i
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image22.png" height="360px" />
+
+**Android Studio**
+
+Android Studio v1.1.0 was used to create an Android application which communicates with the bluetooth radio on the roomba. Android Studio is based on the IntelliJ IDEA platform created by JetBrains. Major features are as follows:
+
+* Integrated with Android Debug Bridge (ADB) driver to load apps and receive log data from a live phone/tablet
+* Provides an emulator which displays the app and allows the developer to interact with it on almost every Android platform
+* Grade build support automatically compiles Java code into Dalvik bytecode, and assembles apps into .APK files for installation on devices
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image04.png" height="360px" />
+
+**RTOS**
+
+We used Paul Hunter and Justin Guze’s RTOS from project 2 on our roomba as well as on the base station. It is located [here](https://github.com/paulhunter/csc460/tree/master/Project2/rtos).
+
+# 2.0 System Overview
+
