@@ -557,7 +557,7 @@ As you can see POST takes in characters, the reasoning for this is explained in 
 We used the Chrome App [Advanced REST client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo) to test if the server was receiving our responses or not.
 This way we could hit the server with both GET and POST type requests.
 
-<img src="https://github.com/guand/csc460project3/blob/master/images/image42.png" height="340px" />
+<img src="https://github.com/guand/csc460project3/blob/master/images/image42.png" height="320px" />
 
 _Figure 23: Using Advanced REST Client to test server_
 
