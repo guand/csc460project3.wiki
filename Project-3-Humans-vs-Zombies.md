@@ -153,3 +153,26 @@ _Figure 6: Complete Controller Hub on Breadboard_
 _Figure 7: Photo of Complete Base Station_
 
 # 4.0 Roomba Controller
+
+Each Roomba has an ATMega2560 attached to it and communicates with the Roomba using the serial connection with the Open Interface protocol. Attached to the Roomba is a nRF24L01 radio and a Bluetooth Radio which are used to communicate with the Base station control the movement of the Roomba.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image32.png" height="320px" />
+
+_Figure 8: Block Diagram of Roomba Controller_
+
+The overall communication between the roombas and base station is shown in figure 9. Every 100ms the base station cycles through to the next joystick and sends a game packet to the roomba with the current input values. The roomba handles the new input parameters and sends back its current state to the base station. The base station then processes the new information (changing roomba status from human to zombie, tracking who has been hit by whom, etc) and waits for the next cycle to begin.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image16.png" height="320px" />
+
+_Figure 9: Sequence Diagram of the Overall System Communication_
+
+## 4.1 Roomba LEDs
+
+Each roomba has six LEDs which describe its current state. Three LEDs are used for debugging purposes and they flash in certain situations: receiving a packet from the base station, transmitting a packet, and firing the IR transmitter. These LEDs are a great assistance in determining if each roomba is connected to the base station, and whether commands are being interpreted correctly; for example, flashing the IR transmitter LED when the user pushes the push button to fire their gun.
+
+An additional three LEDs are used to describe the game state of each roomba. Two LEDs of differing colour are used to show whether the roomba is a human (green LED) or zombie (red LED). The last LED shows any additional affects the player may have: humans can have a shield and zombies can be stunned. 
+Figure 10 shows the pin mapping layout with the ATMega2560, and table 1 summarizes each LED’s details.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image18.png" height="320px" />
+
+_Figure 10: LED Layout of the Roomba Controller_
