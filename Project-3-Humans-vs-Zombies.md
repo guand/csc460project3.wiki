@@ -51,7 +51,7 @@ The iRobot Roomba Create-2 is the roomba we use in the lab for project 3. It has
 
 **Samsung Galaxy Nexus**
 
-<img src="https://github.com/guand/csc460project3/blob/master/images/image06.jpg" height="360px" />
+<img src="https://github.com/guand/csc460project3/blob/master/images/image06.jpg" height="320px" />
 
 The Samsung Galaxy Nexus was used to connect to the bluetooth radio and send movement commands (velocity and rotation) to the roomba. An Android app was created which tracked the user’s finger on the screen and mapped the movement to the desired roomba movement.
 
@@ -71,7 +71,7 @@ Unfortunately, the IDE assumes your code wants to be called in a loop as fast as
 
 For these reasons, we switched to Atmel Studio instead.
 
-<img src="https://github.com/guand/csc460project3/blob/master/images/image17.png" height="360px" />
+<img src="https://github.com/guand/csc460project3/blob/master/images/image17.png" height="320px" />
 
 **AVRDude**
 
@@ -86,7 +86,7 @@ The arguments specify which board architecture is being flashed, the USB port, t
 >-C "C:\Program Files (x86)\Arduino\hardware\tools\avr\etc\avrdude.conf" 
 -v -v -p m2560 -c wiring -P \\.\COM8 -b115200 -D -U flash:w:"$(ProjectDir)\Debug\YourProjectName.hex":i
 
-<img src="https://github.com/guand/csc460project3/blob/master/images/image22.png" height="360px" />
+<img src="https://github.com/guand/csc460project3/blob/master/images/image22.png" height="320px" />
 
 **Android Studio**
 
@@ -96,7 +96,7 @@ Android Studio v1.1.0 was used to create an Android application which communicat
 * Provides an emulator which displays the app and allows the developer to interact with it on almost every Android platform
 * Grade build support automatically compiles Java code into Dalvik bytecode, and assembles apps into .APK files for installation on devices
 
-<img src="https://github.com/guand/csc460project3/blob/master/images/image04.png" height="360px" />
+<img src="https://github.com/guand/csc460project3/blob/master/images/image04.png" height="320px" />
 
 **RTOS**
 
@@ -104,3 +104,8 @@ We used Paul Hunter and Justin Guze’s RTOS from project 2 on our roomba as wel
 
 # 2.0 System Overview
 
+The system consists of five ATMega2560 boards: four roombas and one base station. The base station manages the state of the gameplay as well as the input from the four controllers. All communication is through the radio sending a game packet to each roomba.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image03.png" height="320px" />
+
+_Figure 1: Block Diagram of the Overall System_
