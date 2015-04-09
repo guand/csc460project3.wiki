@@ -205,4 +205,21 @@ Our current setup for the Radio communication foundation come from files prepare
 
 When the ATMega2560 first turns on, our `r_main` task sets up the radio. To begin we power cycle the radio before calling `Radio_Init()`. We configure the radio with our own address, and we set the speed to 1 MBPS.
 
-All four roomba’s have a unique ID between 0 and 3. Using the IDs the base station remembers the radio address of each roomba with the corresponding ID. The base station polls each individual player’s joysticks and button every 15 ticks, and sends a packet to their roomba.			
+All four roomba’s have a unique ID between 0 and 3. Using the IDs the base station remembers the radio address of each roomba with the corresponding ID. The base station polls each individual player’s joysticks and button every 15 ticks, and sends a packet to their roomba.
+
+<img src="https://github.com/guand/csc460project3/blob/master/images/image27.png" height="320px" />
+
+_Figure 11: nRF24L01 Radio layout of the Roomba Controller_
+
+| Pin Label     | Pin Connected | Pin Type    |
+| ------------- |---------------| ------------|
+| CE            | Digital 9     | Output      |
+| CSN           | Digital 8     | Output      | 
+| SCK           | Digital 52    | Output      | 
+| MO            | Digital 51    | Output      | 
+| MI            | Digital 50    | Input       | 
+| IRQ           | Digital 2     | Output      | 
+| GND           | GND           | Ground      |
+| VCC		| Digital 47	| Power       |
+
+_Table 2: nRF24L01 Pin Layout_
